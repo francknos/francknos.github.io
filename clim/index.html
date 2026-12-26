@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ma clim">
+<meta name="robots" content="noindex">
+<title>Ma télécommande de clim – mode d'emploi</title>
+<style>
+  :root{
+    --bg:#e8f0ea; --ink:#1d2b24; --btn:#fdfdfd; --btn-edge:#c9d1cc;
+    --accent:#2e7d5b; --warn:#b3261e; --gold:#f0b429;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding:18px 12px 60px;touch-action:manipulation;
+  }
+  h1{font-size:clamp(22px,4.5vw,34px);text-align:center;margin:6px 0 4px}
+  .intro{
+    max-width:640px;margin:0 auto 18px;text-align:center;
+    font-size:clamp(17px,3vw,22px);line-height:1.4
+  }
+  .intro b{color:var(--accent)}
+
+  /* ---------- Télécommande ---------- */
+  .remote{
+    width:min(94vw,560px);margin:0 auto;
+    background:linear-gradient(180deg,#f7f7f5,#e9e9e5);
+    border-radius:36px 36px 48px 48px;
+    padding:6% 7% 8%;
+    box-shadow:0 14px 40px rgba(0,0,0,.25),inset 0 0 0 2px #fff;
+    --u:min(94vw,560px);
+  }
+  .top{
+    background:#1b1b1b;border-radius:22px 22px 18px 18px;
+    padding:5% 5% 4%;margin:-1% -2% 6%;
+  }
+  .lcd{
+    background:#cfd3cc;border-radius:10px;
+    padding:4%;cursor:pointer;
+    font-family:"Courier New",monospace;color:#2b2e2a;
+    display:grid;grid-template-columns:1fr;gap:3%;
+    border:3px solid #9da39b;
+  }
+  .lcd .big{display:flex;justify-content:space-between;align-items:center}
+  .lcd .temp{font-size:calc(var(--u)*.17);font-weight:bold;letter-spacing:2px;line-height:1}
+  .lcd .sun{font-size:calc(var(--u)*.10)}
+  .lcd .row{
+    display:flex;justify-content:space-between;align-items:center;
+    border-top:2px solid #8b918a;padding-top:3%;font-size:calc(var(--u)*.045);
+  }
+  .bars{display:flex;align-items:flex-end;gap:3px;height:calc(var(--u)*.07)}
+  .bars i{display:block;width:calc(var(--u)*.02);background:#2b2e2a}
+  .bars i:nth-child(1){height:20%}.bars i:nth-child(2){height:35%}
+  .bars i:nth-child(3){height:50%}.bars i:nth-child(4){height:65%}
+  .bars i:nth-child(5){height:80%}.bars i:nth-child(6){height:100%}
+  .lcd .hint{font-family:inherit;font-size:calc(var(--u)*.034);text-align:center;color:#555}
+
+  .toprow{display:flex;justify-content:space-between;align-items:center;margin-top:6%}
+
+  button.k{
+    font:inherit;color:#333;font-weight:600;
+    background:var(--btn);border:2px solid var(--btn-edge);
+    border-bottom-width:5px;border-radius:14px;
+    font-size:calc(var(--u)*.034);line-height:1.1;
+    padding:0;min-height:calc(var(--u)*.105);
+    cursor:pointer;position:relative;
+    box-shadow:0 2px 3px rgba(0,0,0,.12);
+    transition:transform .05s;
+  }
+  button.k:active{transform:translateY(3px);border-bottom-width:2px}
+  button.k:focus-visible{outline:4px solid #1a73e8;outline-offset:2px}
+  .k.star::after{
+    content:"★";position:absolute;top:-10px;right:-8px;
+    background:var(--gold);color:#5a3d00;border-radius:50%;
+    width:calc(var(--u)*.055);height:calc(var(--u)*.055);
+    font-size:calc(var(--u)*.035);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 1px 3px rgba(0,0,0,.35);
+  }
+  .power{
+    width:calc(var(--u)*.17);height:calc(var(--u)*.17);border-radius:50% !important;
+    background:radial-gradient(circle at 35% 30%,#ffd86b,#e0a21a) !important;
+    border-color:#b98313 !important;font-size:calc(var(--u)*.08) !important;color:#fff !important;
+  }
+  .turbo{width:34%;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*.03);margin-bottom:calc(var(--u)*.03)}
+
+  /* croix directionnelle */
+  .dpad{
+    display:grid;grid-template-columns:1fr 1.3fr 1fr;grid-template-rows:auto auto auto;
+    gap:calc(var(--u)*.02);margin:calc(var(--u)*.05) 0;align-items:center;justify-items:stretch;
+  }
+  .dpad .up{grid-column:2;grid-row:1}
+  .dpad .left{grid-column:1;grid-row:2}
+  .dpad .mid{grid-column:2;grid-row:2}
+  .dpad .right{grid-column:3;grid-row:2}
+  .dpad .down{grid-column:2;grid-row:3}
+  .dpad button.k{min-height:calc(var(--u)*.15);font-size:calc(var(--u)*.05)}
+  .dpad .mid{border-radius:50%;aspect-ratio:1;min-height:0;font-size:calc(var(--u)*.09)}
+  .dpad .left,.dpad .right{font-size:calc(var(--u)*.032);min-height:calc(var(--u)*.2)}
+
+  .tiny-row{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*.03);margin-top:calc(var(--u)*.06);text-align:center}
+  .pin{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:calc(var(--u)*.03);font-weight:700;color:#555}
+  button.pinbtn{
+    width:calc(var(--u)*.085);height:calc(var(--u)*.085);border-radius:50%;
+    border:2px solid #b8bfba;background:#fff;cursor:pointer;
+    box-shadow:inset 0 -3px 0 #d5dad6;
+  }
+  button.pinbtn:focus-visible{outline:4px solid #1a73e8}
+  .brand{text-align:center;margin-top:calc(var(--u)*.07);font-size:calc(var(--u)*.07);font-weight:700;color:#8a8f8c;letter-spacing:1px}
+
+  .legend{max-width:560px;margin:18px auto 0;font-size:clamp(16px,2.8vw,20px);text-align:center;line-height:1.5}
+  .legend .st{display:inline-block;background:var(--gold);color:#5a3d00;border-radius:50%;width:1.5em;height:1.5em;line-height:1.5em;font-weight:700}
+
+  /* ---------- Pop-up ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(10,20,15,.6);
+    display:none;align-items:center;justify-content:center;padding:14px;z-index:10;
+  }
+  .overlay.show{display:flex}
+  .card{
+    background:#fff;border-radius:24px;max-width:640px;width:100%;
+    max-height:92vh;overflow:auto;
+    padding:clamp(18px,3.5vw,30px);
+    box-shadow:0 20px 60px rgba(0,0,0,.4);
+    animation:pop .18s ease-out;
+  }
+  @keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+  .card .tag{
+    display:inline-block;background:var(--btn);border:2px solid var(--btn-edge);border-bottom-width:4px;
+    border-radius:12px;padding:6px 14px;font-weight:700;font-size:clamp(16px,2.8vw,20px);margin-bottom:10px;
+  }
+  .card h2{margin:4px 0 10px;font-size:clamp(24px,4.6vw,34px);line-height:1.15;color:var(--accent)}
+  .card p{font-size:clamp(19px,3.4vw,25px);line-height:1.45;margin:10px 0}
+  .card .label{font-size:clamp(15px,2.6vw,18px);text-transform:uppercase;letter-spacing:.6px;color:#6b7a72;font-weight:700;margin-top:16px}
+  .card .box{background:#eef6f1;border-left:6px solid var(--accent);padding:10px 14px;border-radius:10px;font-size:clamp(18px,3.2vw,23px);line-height:1.45}
+  .card .box.warn{background:#fdecea;border-left-color:var(--warn)}
+  .card .box.tip{background:#fff8e1;border-left-color:var(--gold)}
+  .close{
+    display:block;width:100%;margin-top:20px;
+    background:var(--accent);color:#fff;border:0;border-radius:16px;
+    font-size:clamp(20px,3.6vw,26px);font-weight:700;padding:16px;cursor:pointer;
+  }
+  .close:active{filter:brightness(.9)}
+</style>
+</head>
+<body>
+
+<h1>🌡️ Ma télécommande de clim</h1>
+<p class="intro">
+  <b>Touche un bouton</b> de la télécommande ci-dessous :<br>
+  une fenêtre t'explique à quoi il sert.<br>
+  <small>(Ici, rien n'est envoyé à la vraie clim, tu peux tout essayer sans risque.)</small>
+</p>
+
+<div class="remote" id="remote">
+  <div class="top">
+    <div class="lcd" data-k="ecran" role="button" tabindex="0" aria-label="Écran">
+      <div class="big"><span class="sun">☀</span><span class="temp">20°</span></div>
+      <div class="row"><span>VENTILATION AUTO</span><span class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+      <div class="row"><span>BALAYAGE ↕</span><span style="font-size:1.8em;line-height:1">13:11</span></div>
+      <div class="hint">👆 Touche l'écran pour comprendre</div>
+    </div>
+    <div class="toprow">
+      <button class="k turbo" data-k="turbo">TURBO /<br>QUIET</button>
+      <button class="k power star" data-k="onoff" aria-label="Marche / Arrêt">⏻</button>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <button class="k star" data-k="mode">MODE</button>
+    <button class="k" data-k="ifeel">I FEEL</button>
+    <button class="k" data-k="healthair">HEALTH<br>AIRFLOW</button>
+    <button class="k" data-k="health">HEALTH</button>
+    <button class="k" data-k="sleep">SLEEP</button>
+    <button class="k" data-k="eco">ECO</button>
+  </div>
+
+  <div class="dpad">
+    <button class="k up star" data-k="plus" aria-label="Plus chaud">▲</button>
+    <button class="k left" data-k="swinglr">◆<br>SWING</button>
+    <button class="k mid" data-k="fan" aria-label="Ventilateur">🌀</button>
+    <button class="k right" data-k="swingud">⬍<br>SWING</button>
+    <button class="k down star" data-k="moins" aria-label="Moins chaud">▼</button>
+  </div>
+
+  <div class="grid3">
+    <button class="k" data-k="dix">10°C</button>
+    <button class="k" data-k="ecosensor">ECO-<br>SENSOR</button>
+    <button class="k" data-k="extra">EXTRA<br>FUNCTION</button>
+    <button class="k" data-k="timeron">TIMER<br>ON</button>
+    <button class="k" data-k="timeroff">TIMER<br>OFF</button>
+    <button class="k" data-k="confirm">CONFIRM<br>CANCEL</button>
+  </div>
+
+  <div class="tiny-row">
+    <div class="pin"><button class="pinbtn" data-k="wifi" aria-label="WIFI"></button>WIFI</div>
+    <div class="pin"><button class="pinbtn" data-k="light" aria-label="LIGHT"></button>LIGHT</div>
+    <div class="pin"><button class="pinbtn" data-k="reset" aria-label="RESET"></button>RESET</div>
+  </div>
+  <div class="brand">atlantic</div>
+</div>
+
+<p class="legend">
+  <span class="st">★</span> = les 4 boutons dont tu as vraiment besoin au quotidien :<br>
+  <b>Marche/Arrêt</b>, <b>MODE</b>, et <b>▲ ▼</b> pour la température.
+</p>
+
+<div class="overlay" id="ov" role="dialog" aria-modal="true">
+  <div class="card" id="card"></div>
+</div>
+
+<script>
+const T = {
+  onoff:{tag:"⏻ Bouton rond jaune", title:"Allumer / éteindre la clim", star:true,
+    what:"Il allume la clim, ou il l'éteint si elle est déjà en marche.",
+    when:"Tu l'utilises tous les jours : une fois pour démarrer, une fois pour arrêter.",
+    tip:"Après l'allumage, la clim met 2 à 3 minutes avant de souffler : c'est normal, ne rappuie pas."},
+  mode:{tag:"MODE", title:"Choisir : chaud, froid…", star:true,
+    what:"À chaque appui, la télécommande change de mode. Le petit dessin sur l'écran te dit lequel est choisi.",
+    list:["☀ Soleil = <b>CHAUD</b> (en hiver, c'est le bon)","❄ Flocon = <b>FROID</b> (en été)","💧 Goutte = <b>SÉCHER l'air</b> (quand il y a trop d'humidité)","🌀 Ventilateur = <b>juste de l'air</b>, ni chaud ni froid","A = <b>AUTO</b> : la clim choisit toute seule"],
+    when:"En hiver, vérifie que le soleil ☀ est affiché sur l'écran."},
+  plus:{tag:"▲", title:"Plus chaud", star:true,
+    what:"Elle augmente la température voulue. Chaque appui ajoute 1 degré. Le chiffre en haut de l'écran change.",
+    when:"Quand tu as froid. 20° ou 21° est une température confortable en hiver.",
+    tip:"Monter à 25° ne chauffe pas plus vite : ça consomme juste plus. Choisis ce que tu veux comme température et laisse faire."},
+  moins:{tag:"▼", title:"Moins chaud", star:true,
+    what:"Elle diminue la température voulue. Chaque appui retire 1 degré.",
+    when:"Quand il fait trop chaud dans la pièce.",
+    tip:"Chaque degré en moins fait économiser un peu d'électricité."},
+  fan:{tag:"🌀 Bouton rond au centre", title:"Vitesse du ventilateur",
+    what:"Il règle la force du souffle de la clim. À chaque appui : AUTO → faible → moyen → fort.",
+    list:["<b>AUTO</b> : la clim décide toute seule (le mieux)","Faible : très discret","Fort : souffle plus, plus bruyant"],
+    when:"Laisse sur <b>AUTO</b>. Les barres sur l'écran montrent la vitesse."},
+  swinglr:{tag:"◆ SWING (gauche)", title:"Souffle à gauche / à droite",
+    what:"Les volets de la clim bougent de gauche à droite pour répartir l'air dans la pièce. Un 2e appui les arrête dans la position actuelle.",
+    when:"Pratique pour répartir la chaleur. Pour viser un endroit précis, appuie pour arrêter les volets où tu veux."},
+  swingud:{tag:"⬍ SWING (droite)", title:"Souffle en haut / en bas",
+    what:"Les volets montent et descendent pour envoyer l'air dans toute la pièce. Un 2e appui les arrête.",
+    when:"En chauffage, l'air chaud est mieux vers le <b>bas</b>. En froid, vers le <b>haut</b>.",
+    warn:"Ne touche jamais les volets à la main : tu risques de les abîmer. Utilise uniquement la télécommande."},
+  turbo:{tag:"TURBO / QUIET", title:"Fort ou silencieux",
+    what:"À chaque appui : TURBO → QUIET → arrêt de la fonction.",
+    list:["<b>TURBO</b> : la clim souffle à fond pour chauffer (ou refroidir) très vite","<b>QUIET</b> : la clim souffle très doucement, presque silencieuse"],
+    when:"TURBO quand il fait vraiment froid en arrivant. QUIET pour lire ou dormir."},
+  ifeel:{tag:"I FEEL", title:"La température là où TU es",
+    what:"La clim mesure normalement la température à côté d'elle, en haut du mur. Avec I FEEL, c'est <b>la télécommande</b> qui mesure : la clim s'adapte à la température près de toi.",
+    when:"Si tu es assise sur le canapé et que tu trouves qu'il fait trop froid ou trop chaud alors que le chiffre est bon.",
+    tip:"Pose alors la télécommande à côté de toi (pas dans un tiroir). Un 2e appui désactive."},
+  healthair:{tag:"HEALTH AIRFLOW", title:"Souffle doux, sans courant d'air",
+    what:"Les volets se placent dans une position fixe avec un large angle : l'air sort de façon plus douce et plus large.",
+    when:"Quand le souffle te gêne directement. En chauffage, choisis la position vers le bas.",
+    tip:"Appuie à nouveau jusqu'à « annuler » pour revenir à la normale."},
+  health:{tag:"HEALTH", title:"Purifier l'air",
+    what:"Elle active un système qui nettoie un peu l'air de la pièce (ionisation) pour réduire les microbes en suspension.",
+    when:"Pas indispensable. Tu peux l'ignorer.",
+    tip:"Ça ne marche que si la clim est allumée avec le ventilateur en route."},
+  sleep:{tag:"SLEEP", title:"Mode nuit",
+    what:"Pendant 8 heures, la clim baisse petit à petit la température en chauffage pour que tu ne dormes pas dans une pièce trop chaude. Puis elle s'arrête toute seule.",
+    when:"Le soir avant de dormir. Réappuie pour annuler.",
+    tip:"Pendant la journée, on ne l'utilise pas."},
+  eco:{tag:"ECO", title:"Économiser l'électricité",
+    what:"La clim travaille moins fort pour consommer moins (jusqu'à environ 50 % de moins). Il y a 3 niveaux : L1, L2, L3.",
+    when:"Quand tu veux économiser et que ça ne te dérange pas que la pièce chauffe plus lentement.",
+    tip:"Réappuie jusqu'à ce que l'indication disparaisse pour revenir au normal."},
+  dix:{tag:"10°C", title:"Hors-gel",
+    what:"La clim maintient la maison à <b>10° minimum</b>, juste pour éviter qu'il gèle.",
+    when:"Uniquement pour une longue absence en hiver. Pas pour vivre dedans, il y fait froid !",
+    warn:"Si tu es là, n'appuie pas dessus."},
+  ecosensor:{tag:"ECOSENSOR", title:"La clim te repère",
+    what:"Un capteur détecte s'il y a quelqu'un dans la pièce. Au choix : le souffle <b>te suit</b>, ou il <b>t'évite</b>. Si personne n'est dans la pièce pendant 20 minutes, la clim passe en économie.",
+    when:"Si tu trouves que l'air souffle trop sur toi (mode « éviter »).",
+    tip:"Pas indispensable. Appuie plusieurs fois pour annuler."},
+  extra:{tag:"EXTRA FUNCTION", title:"Réglages en plus",
+    what:"Elle ouvre des options rarement utiles. À chaque appui, elle propose : codes A/B, affichage °F/°C, ou « Self clean » (nettoyage de la clim). On valide avec CONFIRM.",
+    when:"Presque jamais. Si l'écran affiche des °F bizarres, c'est ici qu'on change.",
+    warn:"Si tu ne sais pas ce que tu fais, n'y touche pas."},
+  timeron:{tag:"TIMER ON", title:"Programmer le démarrage",
+    what:"Elle permet de choisir l'heure à laquelle la clim s'allumera toute seule.",
+    list:["Appuie sur <b>TIMER ON</b>","Choisis l'heure avec ▲ et ▼","Appuie sur <b>CONFIRM</b> pour valider"],
+    when:"Pour que la maison soit chaude à ton réveil ou à ton retour.",
+    tip:"Pour annuler, appuie de nouveau sur TIMER ON. Si les piles sont changées, l'horloge doit être remise à l'heure."},
+  timeroff:{tag:"TIMER OFF", title:"Programmer l'arrêt",
+    what:"Elle permet de choisir l'heure à laquelle la clim s'éteindra toute seule.",
+    list:["Appuie sur <b>TIMER OFF</b>","Choisis l'heure avec ▲ et ▼","Appuie sur <b>CONFIRM</b> pour valider"],
+    when:"Si tu as peur d'oublier d'éteindre en partant.",
+    tip:"Pour annuler, appuie de nouveau sur TIMER OFF."},
+  confirm:{tag:"CONFIRM / CANCEL", title:"Valider ou annuler",
+    what:"Elle sert à confirmer un réglage (par exemple l'heure d'un timer) ou à l'annuler.",
+    when:"Seulement après avoir réglé un timer ou une option avancée.",
+    tip:"Pour régler l'horloge de la télécommande, c'est ce bouton aussi qui valide."},
+  wifi:{tag:"WIFI (petit bouton rond)", title:"Connecter la clim à une appli",
+    what:"Il sert uniquement à relier la clim à l'application du téléphone, la première fois.",
+    when:"C'est l'affaire de Franck, pas besoin d'y toucher.",
+    warn:"On n'appuie dessus qu'avec la pointe d'un trombone. Ne touche pas si tu n'es pas sûre."},
+  light:{tag:"LIGHT (petit bouton rond)", title:"Allumer / éteindre les petites lumières",
+    what:"Elle allume ou éteint l'écran lumineux qui est sur la clim, au mur.",
+    when:"Si la lumière te gêne la nuit.",
+    tip:"C'est sans risque : tu peux la rallumer en appuyant à nouveau."},
+  reset:{tag:"RESET (petit bouton rond)", title:"Remise à zéro",
+    what:"Elle efface tous les réglages de la télécommande et la remet comme en sortie d'usine (heure, timers…).",
+    when:"En cas de gros problème, et seulement si Franck te le demande.",
+    warn:"Ne pas appuyer pour rien : tu perdrais tes réglages."},
+  ecran:{tag:"📺 L'écran", title:"Ce que tu vois sur l'écran",
+    what:"Il montre ce que la télécommande a envoyé à la clim :",
+    list:["<b>20°</b> = la température que tu demandes (pas la température réelle de la pièce)","<b>☀</b> = mode chauffage","<b>Les barres</b> = la force du ventilateur (AUTO = c'est la clim qui décide)","<b>SWING</b> = les volets bougent pour répartir l'air","<b>13:11</b> = l'heure. Si le chiffre est faux, c'est que l'horloge doit être remise à l'heure."],
+    when:"Tu n'as pas besoin de le comprendre en détail : regarde juste le chiffre de température et le soleil ☀.",
+    tip:"Si l'écran est vide, c'est que les piles de la télécommande sont à changer."}
+};
+
+const ov=document.getElementById('ov'), card=document.getElementById('card');
+function esc(s){return s}
+function show(k){
+  const d=T[k]; if(!d) return;
+  let h=`<div class="tag">${d.tag}</div><h2>${d.title}</h2>`;
+  h+=`<div class="label">À quoi ça sert</div><p>${d.what}</p>`;
+  if(d.list) h+=`<div class="box"><ul style="margin:0;padding-left:1.2em">${d.list.map(x=>`<li style="margin:6px 0">${x}</li>`).join('')}</ul></div>`;
+  if(d.when) h+=`<div class="label">Quand l'utiliser</div><p>${d.when}</p>`;
+  if(d.tip)  h+=`<div class="box tip">💡 ${d.tip}</div>`;
+  if(d.warn) h+=`<div class="box warn">⚠️ ${d.warn}</div>`;
+  h+=`<button class="close" id="cl">J'ai compris ✔</button>`;
+  card.innerHTML=h; ov.classList.add('show'); card.scrollTop=0;
+  document.getElementById('cl').focus();
+}
+function hide(){ov.classList.remove('show')}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-k]'); if(b && !ov.classList.contains('show')){show(b.dataset.k);return}
+  if(e.target===ov || e.target.id==='cl') hide();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') hide();
+  if((e.key==='Enter'||e.key===' ') && e.target.dataset && e.target.dataset.k && e.target.tagName!=='BUTTON'){e.preventDefault();show(e.target.dataset.k)}
+});
+</script>
+</body>
+</html>
