@@ -295,9 +295,15 @@
   });
   document.getElementById('f').addEventListener('submit',function(e){
     if(!chk()){ e.preventDefault(); return; }
+    /* ne pas envoyer les champs masqués ni les champs vides */
+    document.querySelectorAll('#f input[name], #f select[name], #f textarea[name]').forEach(function(el){
+      if(el.type==='hidden' && el.name.charAt(0)==='_') return;
+      var masque=el.closest('[hidden]'), vide=(el.type==='radio'||el.type==='checkbox')?false:!el.value;
+      if(masque||vide) el.disabled=true;
+    });
     document.getElementById('send').disabled=true; document.getElementById('send').textContent='Envoi en cours…';
   });
-  var s=document.getElementById('modele'); window.addEventListener('pageshow',function(){document.getElementById('send').disabled=false;document.getElementById('send').textContent='Envoyer ma demande';});
+  var s=document.getElementById('modele'); window.addEventListener('pageshow',function(){document.querySelectorAll('#f [disabled]').forEach(function(e){e.disabled=false});upd();document.getElementById('send').disabled=false;document.getElementById('send').textContent='Envoyer ma demande';});
 })();
 </script>
 </body>
