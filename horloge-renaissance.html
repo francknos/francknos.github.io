@@ -4,49 +4,101 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Horloge Renaissance — Francknos 3D</title>
-<meta name="description" content="Fiche modèle : Horloge Renaissance imprimée en 3D, mécanisme à engrenages fonctionnel.">
+<meta name="description" content="Fiche modèle : Horloge Renaissance imprimée en 3D, mécanisme à engrenages fonctionnel, balancier et poids moteur.">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #1a1a18; --ink-soft: #52504a; --surface: #faf8f3; --surface-raised: #ffffff;
-    --border: #e4e0d4; --accent: #00825A;
-    --mono: "JetBrains Mono", "SF Mono", Consolas, monospace;
-    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
-    --sans: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --ink: #191a17; --ink-soft: #5b5a53; --ink-faint: #8a887e;
+    --paper: #f6f4ee; --paper-2: #eeebe2; --line: #dcd8cb;
+    --accent: #00825A; --accent-dark: #006646; --night: #0f1a16;
+    --sans: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --mono: "IBM Plex Mono", "SF Mono", Consolas, monospace;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--surface); line-height: 1.6; }
+  body { margin: 0; font-family: var(--sans); font-size: 16px; line-height: 1.6; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-  header.top { position: sticky; top: 0; z-index: 20; background: #0c1a15; color: #f3f1ea; }
-  nav.wrap { display: flex; align-items: center; justify-content: space-between; height: 88px; }
-  .brand { font-family: var(--serif); font-weight: 700; font-size: 22px; letter-spacing: 0.22em; text-transform: uppercase; text-decoration: none; color: #f3f1ea; }
+  img, video { display: block; max-width: 100%; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+  .mono { font-family: var(--mono); font-size: 12.5px; letter-spacing: .01em; }
+
+  header.top { position: sticky; top: 0; z-index: 20; background: rgba(246,244,238,.92); backdrop-filter: saturate(1.2) blur(8px); border-bottom: 1px solid var(--line); }
+  nav.wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font-weight: 600; font-size: 17px; text-decoration: none; letter-spacing: -.01em; }
   .brand span { color: var(--accent); }
-  .navlinks { display: flex; gap: 14px; font-size: 12px; }
-  .navlinks a {
-    text-decoration: none; color: #f3f1ea; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
-    border: 1px solid rgba(243,241,234,0.45); border-radius: 999px; padding: 10px 18px; white-space: nowrap;
+  .navlinks { display: flex; gap: 28px; font-size: 14.5px; }
+  .navlinks a { white-space: nowrap; text-decoration: none; color: var(--ink-soft); padding: 6px 0; border-bottom: 1.5px solid transparent; transition: color .15s, border-color .15s; }
+  .navlinks a:hover { color: var(--ink); border-color: var(--accent); }
+  .navlinks a.cta { color: var(--accent); font-weight: 500; }
+
+  .back { display: inline-block; margin: 28px 0 0; color: var(--accent); text-decoration: none; }
+  .back:hover { text-decoration: underline; }
+
+  .sheet { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: start; padding: 28px 0 80px; }
+  .sheet-photo { margin: 0; position: sticky; top: 88px; }
+  .sheet-photo img { width: 100%; height: auto; border-radius: 4px; }
+  .sheet-photo figcaption { margin-top: 10px; color: var(--ink-faint); }
+  .kicker { color: var(--ink-faint); margin: 0 0 16px; }
+  .kicker b { color: var(--accent); font-weight: 500; }
+  h1 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -.025em; font-weight: 600; margin: 0 0 20px; }
+  .lede { font-size: 17px; color: var(--ink-soft); margin: 0 0 32px; max-width: 52ch; text-wrap: pretty; }
+
+  .specs { margin: 0; border-top: 1px solid var(--line); }
+  .specs div { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .specs dt { color: var(--ink-faint); font-family: var(--mono); font-size: 12.5px; padding-top: 2px; }
+  .specs dd { margin: 0; font-size: 15px; }
+
+  .how { margin-top: 40px; }
+  .how h2 { font-size: 20px; font-weight: 600; letter-spacing: -.01em; margin: 0 0 10px; }
+  .how p { color: var(--ink-soft); margin: 0 0 12px; max-width: 60ch; }
+
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 22px; border-radius: 6px; font-size: 15px; font-weight: 500; text-decoration: none; transition: background .15s; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-dark); }
+  .actions { margin-top: 36px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .actions .note { color: var(--ink-faint); }
+
+  section.block { padding: 80px 0; border-top: 1px solid var(--line); }
+  .sec-head { display: grid; grid-template-columns: 220px 1fr; gap: 40px; margin-bottom: 40px; align-items: baseline; }
+  .sec-label { color: var(--ink-faint); margin: 0; }
+  .sec-label b { color: var(--accent); font-weight: 500; margin-right: 8px; }
+  .sec-head h2 { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; letter-spacing: -.02em; font-weight: 600; margin: 0 0 10px; }
+  .sec-head p { color: var(--ink-soft); margin: 0; max-width: 58ch; }
+
+  .media-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 24px; align-items: start; }
+  .media { margin: 0; }
+  .media img, .media video { width: 100%; height: auto; border-radius: 4px; background: var(--paper-2); }
+  .media figcaption { padding-top: 12px; }
+  .media .name { font-weight: 500; font-size: 15.5px; margin: 0; }
+  .media .meta { color: var(--ink-faint); margin: 2px 0 0; }
+  .media.wide { grid-column: 1 / -1; }
+
+  .soon { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 15px; }
+
+  footer { background: var(--night); color: rgba(236,233,224,.5); }
+  footer .wrap { display: flex; justify-content: space-between; padding-top: 22px; padding-bottom: 28px; }
+
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  @media (max-width: 860px) {
+    .sheet { grid-template-columns: 1fr; gap: 32px; padding-bottom: 56px; }
+    .sheet-photo { position: static; max-width: 520px; }
+    .sec-head { grid-template-columns: 1fr; gap: 10px; }
+    .media-grid { grid-template-columns: 1fr; }
+    section.block { padding: 56px 0; }
   }
-  .navlinks a:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .breadcrumb { font-size: 13px; color: var(--ink-soft); margin: 28px 0 10px; }
-  .breadcrumb a { color: var(--accent); text-decoration: none; }
-  section { padding: 0 0 72px; }
-  .sheet-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: start; margin-top: 20px; }
-  .sheet-photo { border-radius: 4px; overflow: hidden; border: 1px solid var(--border); }
-  .sheet-photo img { width: 100%; display: block; }
-  .eyebrow { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 0 0 14px; }
-  h1 { font-family: var(--serif); font-size: clamp(28px, 3.6vw, 40px); margin: 0 0 18px; font-weight: 700; text-transform: uppercase; }
-  p.lede { font-size: 15px; color: var(--ink-soft); max-width: 55ch; }
-  .spec-card { background: var(--surface-raised); border: 1px solid var(--border); border-radius: 8px; padding: 24px; margin-top: 24px; }
-  .spec-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
-  .spec-row:last-child { border-bottom: none; }
-  .spec-label { color: var(--ink-soft); }
-  .spec-val { font-family: var(--mono); font-weight: 600; }
-  .coming-soon { margin-top: 24px; padding: 18px 20px; background: #eef6f1; border: 1px dashed var(--border); border-radius: 8px; font-size: 13px; color: var(--ink-soft); }
-  footer { padding: 36px 0 52px; font-size: 12px; color: var(--ink-soft); display: flex; justify-content: space-between; text-transform: uppercase; letter-spacing: 0.06em; border-top: 1px solid var(--border); }
-  @media (max-width: 760px) { .sheet-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 20px; }
+    .navlinks { gap: 16px; font-size: 13.5px; }
+    .navlinks a.hide-sm { display: none; }
+    .specs div { grid-template-columns: 110px 1fr; }
+    footer .wrap { flex-direction: column; gap: 4px; }
+  }
 </style>
 </head>
 <body>
@@ -57,43 +109,90 @@
     <div class="navlinks">
       <a href="index.html#galerie">Galerie</a>
       <a href="index.html#sur-mesure">Sur mesure</a>
-      <a href="setup.html">Mon setup</a>
-      <a href="index.html#contact">Contact</a>
+      <a href="setup.html" class="hide-sm">Mon setup</a>
+      <a href="index.html#contact" class="cta">Contact</a>
     </div>
   </nav>
 </header>
 
 <div class="wrap">
-  <p class="breadcrumb"><a href="index.html#galerie">← Retour à la galerie</a></p>
+  <a class="back mono" href="index.html#galerie">← Retour à la galerie</a>
+
+  <div class="sheet">
+    <figure class="sheet-photo">
+      <img src="img/horloge-murale.jpg" alt="Horloge Renaissance imprimée en 3D, accrochée au mur avec son balancier et son poids" width="1200" height="1600">
+      <figcaption class="mono">Montée au mur, balancier et poids en place</figcaption>
+    </figure>
+
+    <div>
+      <p class="kicker mono"><b>●</b>&nbsp; Fiche modèle</p>
+      <h1>Horloge Renaissance</h1>
+      <p class="lede">Un mouvement d'horloge mécanique à engrenages apparents, inspiré des horloges d'époque Renaissance. Tout est imprimé en 3D : rouages, cadrans, aiguilles, échappement et bâti. Elle fonctionne réellement, entraînée par un poids et régulée par un balancier.</p>
+
+      <dl class="specs">
+        <div><dt>Matériau</dt><dd>PLA (noir, gris, bleu, or)</dd></div>
+        <div><dt>Entraînement</dt><dd>Poids moteur suspendu</dd></div>
+        <div><dt>Régulation</dt><dd>Balancier + échappement à ancre</dd></div>
+        <div><dt>Affichage</dt><dd>3 cadrans à aiguilles</dd></div>
+        <div><dt>Pièces</dt><dd>Plus de 30 pièces imprimées</dd></div>
+        <div><dt>Disponibilité</dt><dd>Sur demande</dd></div>
+      </dl>
+
+      <div class="how">
+        <h2>Comment ça marche</h2>
+        <p>Le poids, en descendant, entraîne le rouage. L'échappement (la roue bleue en haut à droite, avec son ancre) libère ce rouage une dent à la fois, au rythme du balancier : c'est lui qui donne la cadence, et donc l'heure.</p>
+        <p>Les pièces mobiles sont imprimées sans supports.</p>
+      </div>
+
+      <div class="actions">
+        <a href="demande.html?modele=horloge-renaissance" class="btn btn-primary">Demander ce modèle</a>
+        <span class="note mono">Réponse sous 48 h</span>
+      </div>
+    </div>
+  </div>
 </div>
 
-<section>
-  <div class="wrap sheet-grid">
-    <div class="sheet-photo">
-      <img src="img/piece9.jpg" alt="Horloge Renaissance imprimée en 3D">
-    </div>
-    <div>
-      <p class="eyebrow">Fiche modèle</p>
-      <h1>Horloge Renaissance</h1>
-      <p class="lede">Mécanisme d'horloge à engrenages apparents, inspiré des horloges d'époque Renaissance. Cadrans et aiguilles fonctionnels, imprimé en une seule session sans supports sur les pièces mobiles.</p>
-      <div class="spec-card">
-        <div class="spec-row"><span class="spec-label">Matériau</span><span class="spec-val">PLA</span></div>
-        <div class="spec-row"><span class="spec-label">Mécanisme</span><span class="spec-val">Engrenages fonctionnels</span></div>
-        <div class="spec-row"><span class="spec-label">Disponibilité</span><span class="spec-val">Sur demande</span></div>
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-label mono"><b>01</b>Coulisses</p>
+      <div>
+        <h2>De l'imprimante au mur</h2>
+        <p>Les engrenages en cours d'impression sur la Bambu Lab P2S, puis l'ensemble des pièces avant assemblage.</p>
       </div>
-      <div class="coming-soon">
-        Fiche en cours de complétion : d'autres photos, une vidéo du mécanisme en mouvement, et un aperçu interactif du fichier 3D (STL) seront ajoutés prochainement.
-      </div>
-      <p style="margin-top:28px;">
-        <a href="index.html#contact" style="display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;background:var(--accent);color:#fff;text-transform:uppercase;letter-spacing:0.06em;">Demander ce modèle</a>
-      </p>
     </div>
+
+    <div class="media-grid">
+      <figure class="media wide">
+        <video src="img/horloge-impression.mp4" poster="img/horloge-impression-poster.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="Timelapse de l'impression des engrenages"></video>
+        <figcaption><p class="name">Impression des engrenages</p><p class="meta mono">Timelapse · Bambu Lab P2S · PLA gris</p></figcaption>
+      </figure>
+      <figure class="media">
+        <img src="img/piece9.jpg" alt="Détail des cadrans et engrenages de l'horloge" width="800" height="800" loading="lazy">
+        <figcaption><p class="name">Cadrans et rouages</p><p class="meta mono">Détail du mécanisme</p></figcaption>
+      </figure>
+      <figure class="media">
+        <img src="img/piece7.jpg" alt="Engrenages et bâti de l'horloge fraîchement imprimés" width="800" height="800" loading="lazy">
+        <figcaption><p class="name">Rouages et bâti</p><p class="meta mono">Sortie d'impression</p></figcaption>
+      </figure>
+      <figure class="media">
+        <img src="img/piece8.jpg" alt="Bras articulé à roulements de l'horloge, posé sur une planche de MDF" width="800" height="800" loading="lazy">
+        <figcaption><p class="name">Bras articulé à roulements</p><p class="meta mono">Pièce du mécanisme, avant montage</p></figcaption>
+      </figure>
+      <figure class="media wide">
+        <img src="img/horloge-pieces.jpg" alt="Toutes les pièces de l'horloge imprimées, étalées sur une table avant assemblage" width="1800" height="936" loading="lazy">
+        <figcaption><p class="name">Toutes les pièces, avant assemblage</p><p class="meta mono">Bâti, rouages, pignons, cadrans, aiguilles, échappement, manivelle de remontage</p></figcaption>
+      </figure>
+    </div>
+
   </div>
 </section>
 
-<footer class="wrap">
-  <span>francknos3d · Impression 3D · Morbihan</span>
-  <span>Bambu Lab P2S</span>
+<footer>
+  <div class="wrap mono">
+    <span>francknos3d · Impression 3D · Morbihan</span>
+    <span>Bambu Lab P2S</span>
+  </div>
 </footer>
 
 </body>

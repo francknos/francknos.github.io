@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demande de devis — Francknos 3D</title>
+<meta name="description" content="Formulaire de demande de devis ou de commande pour une pièce imprimée en 3D.">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #191a17; --ink-soft: #5b5a53; --ink-faint: #8a887e;
+    --paper: #f6f4ee; --paper-2: #eeebe2; --line: #dcd8cb;
+    --accent: #00825A; --accent-dark: #006646; --night: #0f1a16;
+    --sans: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --mono: "IBM Plex Mono", "SF Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--sans); font-size: 16px; line-height: 1.6; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img, video { display: block; max-width: 100%; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+  .mono { font-family: var(--mono); font-size: 12.5px; letter-spacing: .01em; }
+
+  header.top { position: sticky; top: 0; z-index: 20; background: rgba(246,244,238,.92); backdrop-filter: saturate(1.2) blur(8px); border-bottom: 1px solid var(--line); }
+  nav.wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font-weight: 600; font-size: 17px; text-decoration: none; letter-spacing: -.01em; }
+  .brand span { color: var(--accent); }
+  .navlinks { display: flex; gap: 28px; font-size: 14.5px; }
+  .navlinks a { white-space: nowrap; text-decoration: none; color: var(--ink-soft); padding: 6px 0; border-bottom: 1.5px solid transparent; transition: color .15s, border-color .15s; }
+  .navlinks a:hover { color: var(--ink); border-color: var(--accent); }
+  .navlinks a.cta { color: var(--accent); font-weight: 500; }
+
+  .page { padding: 40px 0 88px; max-width: 760px; }
+  .back { display: inline-block; margin: 28px 0 0; color: var(--accent); text-decoration: none; }
+  .back:hover { text-decoration: underline; }
+  h1 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -.025em; font-weight: 600; margin: 0 0 14px; }
+  .lede { font-size: 17px; color: var(--ink-soft); margin: 0 0 36px; max-width: 56ch; }
+  fieldset { border: 0; border-top: 1px solid var(--line); margin: 0; padding: 24px 0 8px; }
+  legend { padding: 0 12px 0 0; font-family: var(--mono); font-size: 12.5px; color: var(--ink-faint); float: left; width: 100%; margin-bottom: 18px; }
+  legend + * { clear: both; }
+  legend b { color: var(--accent); font-weight: 500; margin-right: 8px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+  .field.full { grid-column: 1 / -1; }
+  label, .lab { font-size: 14px; font-weight: 500; }
+  label small, .lab small { color: var(--ink-faint); font-weight: 400; }
+  input[type=text], input[type=email], input[type=tel], input[type=number], select, textarea { font: inherit; font-size: 15.5px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 11px 13px; width: 100%; }
+  textarea { min-height: 130px; resize: vertical; line-height: 1.5; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+  input[type=file] { font: inherit; font-size: 14px; padding: 10px; background: #fff; border: 1px dashed var(--line); border-radius: 6px; width: 100%; }
+  .radios { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+  .radios label { font-weight: 400; display: flex; gap: 8px; align-items: center; }
+  .hint { color: var(--ink-faint); font-size: 13.5px; margin: 0; }
+  .hint.err { color: #b3261e; }
+  .consent { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 14px; color: var(--ink-soft); }
+  .consent input { margin-top: 4px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 26px; border-radius: 6px; font: inherit; font-size: 15px; font-weight: 500; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: background .15s; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-dark); }
+  .submit-row { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+  .hp { position: absolute; left: -9999px; }
+  [hidden] { display: none !important; }
+  footer { background: var(--night); color: rgba(236,233,224,.5); }
+  footer .wrap { display: flex; justify-content: space-between; padding-top: 22px; padding-bottom: 28px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 560px) { .wrap { padding: 0 20px; } .row { grid-template-columns: 1fr; } .navlinks { gap: 16px; font-size: 13.5px; } .navlinks a.hide-sm { display: none; } footer .wrap { flex-direction: column; gap: 4px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <nav class="wrap">
+    <a href="index.html" class="brand">francknos<span>3d</span></a>
+    <div class="navlinks">
+      <a href="index.html#galerie">Galerie</a>
+      <a href="index.html#sur-mesure">Sur mesure</a>
+      <a href="setup.html" class="hide-sm">Mon setup</a>
+      <a href="index.html#contact" class="cta">Contact</a>
+    </div>
+  </nav>
+</header>
+<div class="wrap page">
+  <a class="back mono" href="index.html#contact">← Retour</a>
+  <h1 style="margin-top:20px">Demande de devis ou de commande</h1>
+  <p class="lede">Décrivez votre besoin, ajoutez des photos ou des croquis si vous en avez. Je réponds généralement sous 48 h.</p>
+
+  <form id="f" method="POST" action="https://formsubmit.co/francknos+3d@gmail.com" enctype="multipart/form-data">
+    <input type="hidden" name="_subject" id="subject" value="Demande depuis le site francknos3d">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" id="next" value="https://francknos.github.io/merci.html">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <fieldset>
+      <legend><b>01</b>Votre demande</legend>
+      <div class="field">
+        <label for="modele">Je suis intéressé par</label>
+        <select id="modele" name="Modèle" required>
+          <option value="">Choisir…</option>
+            <option value="Horloge Renaissance" data-slug="horloge-renaissance">Horloge Renaissance</option>
+            <option value="Cryptex « Da Vinci Code »" data-slug="cryptex-da-vinci-code">Cryptex « Da Vinci Code »</option>
+            <option value="Support téléphone Galaxy S23+" data-slug="support-telephone">Support téléphone Galaxy S23+</option>
+            <option value="Boîte à thé à tiroirs" data-slug="boite-a-the">Boîte à thé à tiroirs</option>
+            <option value="Boîte à canettes Singer classe 15" data-slug="boite-canettes">Boîte à canettes Singer classe 15</option>
+            <option value="Rallonge Dyson" data-slug="rallonge-dyson">Rallonge Dyson</option>
+            <option value="Cuillère doseuse" data-slug="cuillere-doseuse">Cuillère doseuse</option>
+            <option value="Bras Hulk (format jouet)" data-slug="bras-hulk">Bras Hulk (format jouet)</option>
+          <option value="sur-mesure">Une pièce sur mesure (nouveau projet)</option>
+          <option value="autre">Autre question</option>
+        </select>
+      </div>
+      <div class="field" id="f-formule" hidden>
+        <span class="lab">Formule souhaitée</span>
+        <div class="radios">
+          <label><input type="radio" name="Formule" value="A - Plan 3D seul" checked> A · Plan 3D seul (fichier livré)</label>
+          <label><input type="radio" name="Formule" value="B - Conception + impression"> B · Conception + impression</label>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field" id="f-qte"><label for="qte">Quantité</label><input type="number" id="qte" name="Quantité" min="1" max="99" value="1"></div>
+        <div class="field" id="f-couleur"><label for="couleur">Couleur / matériau <small>(facultatif)</small></label><input type="text" id="couleur" name="Couleur ou matériau" placeholder="ex. noir et or, PETG gris…"></div>
+      </div>
+      <div class="field">
+        <label for="message" id="msg-label">Votre message</label>
+        <textarea id="message" name="Message" required placeholder="Décrivez votre demande : usage, contraintes, délai souhaité…"></textarea>
+      </div>
+      <div class="row" id="f-dims" hidden>
+        <div class="field"><label for="dims">Dimensions principales <small>(mm)</small></label><input type="text" id="dims" name="Dimensions" placeholder="ex. 120 × 60 × 25"></div>
+        <div class="field"><label for="delai">Délai souhaité <small>(facultatif)</small></label><input type="text" id="delai" name="Délai" placeholder="ex. avant fin janvier"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><b>02</b>Pièces jointes <small style="font-family:var(--sans);color:var(--ink-faint)">· facultatif</small></legend>
+      <div class="field">
+        <label for="file1">Photos, croquis, plans, pièce à copier…</label>
+        <input type="file" id="file1" name="Pièce jointe 1" class="att" accept="image/*,.pdf,.stl,.3mf,.step,.stp,.dwg,.dxf,.zip">
+        <input type="file" id="file2" name="Pièce jointe 2" class="att" accept="image/*,.pdf,.stl,.3mf,.step,.stp,.dwg,.dxf,.zip">
+        <input type="file" id="file3" name="Pièce jointe 3" class="att" accept="image/*,.pdf,.stl,.3mf,.step,.stp,.dwg,.dxf,.zip">
+        <p class="hint" id="sizehint">Jusqu'à 3 fichiers, 10 Mo au total (photos, PDF, STL, 3MF, STEP, ZIP). Au-delà, indiquez un lien de téléchargement dans le message.</p>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><b>03</b>Vos coordonnées</legend>
+      <div class="row">
+        <div class="field"><label for="nom">Nom</label><input type="text" id="nom" name="Nom" required autocomplete="name"></div>
+        <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" required autocomplete="email"></div>
+        <div class="field"><label for="tel">Téléphone <small>(facultatif)</small></label><input type="tel" id="tel" name="Téléphone" autocomplete="tel"></div>
+        <div class="field">
+          <span class="lab">Réception</span>
+          <div class="radios">
+            <label><input type="radio" name="Réception" value="Main propre" checked> Remise en main propre</label>
+            <label><input type="radio" name="Réception" value="Envoi postal"> Envoi postal</label>
+          </div>
+        </div>
+      </div>
+      <div id="f-adresse" hidden>
+        <div class="field"><label for="adr">Adresse</label><input type="text" id="adr" name="Adresse" autocomplete="street-address"></div>
+        <div class="row">
+          <div class="field"><label for="cp">Code postal</label><input type="text" id="cp" name="Code postal" autocomplete="postal-code"></div>
+          <div class="field"><label for="ville">Ville</label><input type="text" id="ville" name="Ville" autocomplete="address-level2"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label class="consent"><input type="checkbox" required> <span>J'accepte que ces informations soient utilisées pour répondre à ma demande. Elles ne sont ni revendues ni conservées au-delà de l'échange.</span></label>
+      </div>
+      <div class="submit-row">
+        <button class="btn btn-primary" type="submit" id="send">Envoyer ma demande</button>
+        <span class="hint mono">ou par email : <a href="mailto:francknos+3d@gmail.com">francknos+3d@gmail.com</a></span>
+      </div>
+    </fieldset>
+  </form>
+</div>
+
+<footer>
+  <div class="wrap mono">
+    <span>francknos3d · Impression 3D · Morbihan</span>
+    <span>Bambu Lab P2S</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), sel=document.getElementById('modele'), ref=q.get('ref');
+  var m=q.get('modele'); if(m){ for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value===m||sel.options[i].getAttribute('data-slug')===m){ sel.selectedIndex=i; } } }
+  var msg=document.getElementById('message');
+  if(ref && !msg.value){ msg.value='À propos de : '+ref+'\n\n'; }
+  function upd(){
+    var v=sel.value, sm=v==='sur-mesure', pre=v && v!=='autre' && !sm;
+    document.getElementById('f-formule').hidden=!sm;
+    document.getElementById('f-dims').hidden=!sm;
+    document.getElementById('f-qte').hidden=!pre;
+    document.getElementById('f-couleur').hidden=!pre;
+    document.getElementById('msg-label').textContent = sm ? 'Décrivez la pièce voulue' : 'Votre message';
+    document.getElementById('subject').value='Demande site : '+(sel.options[sel.selectedIndex].text||'contact');
+  }
+  sel.addEventListener('change',upd); upd();
+  var post=document.querySelectorAll('input[name="Réception"]');
+  function ad(){ document.getElementById('f-adresse').hidden = !document.querySelector('input[name="Réception"][value="Envoi postal"]').checked; }
+  post.forEach(function(r){r.addEventListener('change',ad)}); ad();
+  var hint=document.getElementById('sizehint'), MAX=10*1024*1024;
+  function total(){ var t=0; document.querySelectorAll('.att').forEach(function(i){ if(i.files[0]) t+=i.files[0].size; }); return t; }
+  function chk(){ var t=total(); if(t>MAX){ hint.className='hint err'; hint.textContent='Fichiers trop lourds ('+(t/1048576).toFixed(1)+' Mo, maximum 10 Mo). Retirez-en ou envoyez un lien dans le message.'; } else { hint.className='hint'; if(t) hint.textContent=(t/1048576).toFixed(1)+' Mo sur 10 Mo.'; } return t<=MAX; }
+  document.querySelectorAll('.att').forEach(function(i){i.addEventListener('change',chk)});
+  document.getElementById('f').addEventListener('submit',function(e){
+    if(!chk()){ e.preventDefault(); return; }
+    document.querySelectorAll('.att').forEach(function(i){ if(!i.files.length) i.disabled=true; });
+    document.getElementById('send').disabled=true; document.getElementById('send').textContent='Envoi en cours…';
+  });
+  var s=document.getElementById('modele'); window.addEventListener('pageshow',function(){document.getElementById('send').disabled=false;document.getElementById('send').textContent='Envoyer ma demande';});
+})();
+</script>
+</body>
+</html>

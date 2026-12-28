@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cheval cabré filigrane — Francknos 3D</title>
+<meta name="description" content="Fiche modèle : cheval cabré blanc à la crinière et à la queue en filigrane, imprimé en 3D sans supports visibles.">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #191a17; --ink-soft: #5b5a53; --ink-faint: #8a887e;
+    --paper: #f6f4ee; --paper-2: #eeebe2; --line: #dcd8cb;
+    --accent: #00825A; --accent-dark: #006646; --night: #0f1a16;
+    --sans: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --mono: "IBM Plex Mono", "SF Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--sans); font-size: 16px; line-height: 1.6; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img, video { display: block; max-width: 100%; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+  .mono { font-family: var(--mono); font-size: 12.5px; letter-spacing: .01em; }
+
+  header.top { position: sticky; top: 0; z-index: 20; background: rgba(246,244,238,.92); backdrop-filter: saturate(1.2) blur(8px); border-bottom: 1px solid var(--line); }
+  nav.wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font-weight: 600; font-size: 17px; text-decoration: none; letter-spacing: -.01em; }
+  .brand span { color: var(--accent); }
+  .navlinks { display: flex; gap: 28px; font-size: 14.5px; }
+  .navlinks a { white-space: nowrap; text-decoration: none; color: var(--ink-soft); padding: 6px 0; border-bottom: 1.5px solid transparent; transition: color .15s, border-color .15s; }
+  .navlinks a:hover { color: var(--ink); border-color: var(--accent); }
+  .navlinks a.cta { color: var(--accent); font-weight: 500; }
+
+  .back { display: inline-block; margin: 28px 0 0; color: var(--accent); text-decoration: none; }
+  .back:hover { text-decoration: underline; }
+
+  .sheet { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: start; padding: 28px 0 80px; }
+  .sheet-photo { margin: 0; position: sticky; top: 88px; }
+  .sheet-photo img { width: 100%; height: auto; border-radius: 4px; }
+  .sheet-photo figcaption { margin-top: 10px; color: var(--ink-faint); }
+  .kicker { color: var(--ink-faint); margin: 0 0 16px; }
+  .kicker b { color: var(--accent); font-weight: 500; }
+  h1 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -.025em; font-weight: 600; margin: 0 0 20px; }
+  .lede { font-size: 17px; color: var(--ink-soft); margin: 0 0 32px; max-width: 52ch; text-wrap: pretty; }
+
+  .specs { margin: 0; border-top: 1px solid var(--line); }
+  .specs div { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .specs dt { color: var(--ink-faint); font-family: var(--mono); font-size: 12.5px; padding-top: 2px; }
+  .specs dd { margin: 0; font-size: 15px; }
+
+  .how { margin-top: 40px; }
+  .how h2 { font-size: 20px; font-weight: 600; letter-spacing: -.01em; margin: 0 0 10px; }
+  .how p { color: var(--ink-soft); margin: 0 0 12px; max-width: 60ch; }
+
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 22px; border-radius: 6px; font-size: 15px; font-weight: 500; text-decoration: none; transition: background .15s; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-dark); }
+  .btn-line { border-color: var(--line); color: var(--ink); background: transparent; }
+  .btn-line:hover { border-color: var(--ink); }
+  .actions { margin-top: 36px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .actions .note { color: var(--ink-faint); }
+
+  section.block { padding: 80px 0; border-top: 1px solid var(--line); }
+  .sec-head { display: grid; grid-template-columns: 220px 1fr; gap: 40px; margin-bottom: 40px; align-items: baseline; }
+  .sec-label { color: var(--ink-faint); margin: 0; }
+  .sec-label b { color: var(--accent); font-weight: 500; margin-right: 8px; }
+  .sec-head h2 { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; letter-spacing: -.02em; font-weight: 600; margin: 0 0 10px; }
+  .sec-head p { color: var(--ink-soft); margin: 0; max-width: 58ch; }
+
+  .media-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 24px; align-items: start; }
+  .media { margin: 0; }
+  .media img, .media video { width: 100%; height: auto; border-radius: 4px; background: var(--paper-2); }
+  .media figcaption { padding-top: 12px; }
+  .media .name { font-weight: 500; font-size: 15.5px; margin: 0; }
+  .media .meta { color: var(--ink-faint); margin: 2px 0 0; }
+  .media.wide { grid-column: 1 / -1; }
+
+  .soon { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 15px; }
+
+  footer { background: var(--night); color: rgba(236,233,224,.5); }
+  footer .wrap { display: flex; justify-content: space-between; padding-top: 22px; padding-bottom: 28px; }
+
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  @media (max-width: 860px) {
+    .sheet { grid-template-columns: 1fr; gap: 32px; padding-bottom: 56px; }
+    .sheet-photo { position: static; max-width: 520px; }
+    .sec-head { grid-template-columns: 1fr; gap: 10px; }
+    .media-grid { grid-template-columns: 1fr; }
+    section.block { padding: 56px 0; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 20px; }
+    .navlinks { gap: 16px; font-size: 13.5px; }
+    .navlinks a.hide-sm { display: none; }
+    .specs div { grid-template-columns: 110px 1fr; }
+    footer .wrap { flex-direction: column; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <nav class="wrap">
+    <a href="index.html" class="brand">francknos<span>3d</span></a>
+    <div class="navlinks">
+      <a href="index.html#galerie">Galerie</a>
+      <a href="index.html#sur-mesure">Sur mesure</a>
+      <a href="setup.html" class="hide-sm">Mon setup</a>
+      <a href="index.html#contact" class="cta">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<div class="wrap">
+  <a class="back mono" href="index.html#galerie">← Retour à la galerie</a>
+
+  <div class="sheet">
+    <figure class="sheet-photo">
+      <img src="img/cheval/cheval-cabre.jpg" alt="Cheval blanc cabré imprimé en 3D, crinière et queue en filigrane" width="1300" height="1600">
+      <figcaption class="mono">PLA Matte blanc, posé sans assemblage visible</figcaption>
+    </figure>
+
+    <div>
+      <p class="kicker mono"><b>●</b>&nbsp; Fiche modèle</p>
+      <h1>Cheval cabré filigrane</h1>
+      <p class="lede">Un cheval cabré dont la crinière et la queue se prolongent en un réseau de filaments entrelacés, comme dessinés dans l'air. La silhouette reste pleine et reconnaissable ; c'est la crinière qui se dissout en volutes ajourées.</p>
+
+      <dl class="specs">
+        <div><dt>Matériau</dt><dd>PLA Matte blanc</dd></div>
+        <div><dt>Buse</dt><dd>0,2 mm (détails fins)</dd></div>
+        <div><dt>Hauteur de couche</dt><dd>0,12 mm</dd></div>
+        <div><dt>Remplissage</dt><dd>15 %</dd></div>
+        <div><dt>Parois</dt><dd>4</dd></div>
+        <div><dt>Supports</dt><dd>Supports arborescents (tree), raft 3 couches</dd></div>
+        <div><dt>Imprimante</dt><dd>Bambu Lab P2S</dd></div>
+      </dl>
+
+      <div class="how">
+        <h2>Le détail qui compte</h2>
+        <p>La crinière et la queue ne sont pas des surfaces pleines mais un enchevêtrement de filaments fins, imprimés avec une buse de 0,2 mm pour la finesse et des supports arborescents pour tenir les branches qui partent dans tous les sens pendant l'impression.</p>
+        <p>Les supports sont retirés après impression ; la base du cheval reste sur un raft pour l'adhérence au plateau.</p>
+      </div>
+
+      <div class="actions">
+        <a href="demande.html?modele=autre&ref=Cheval%20cabr%C3%A9%20filigrane" class="btn btn-line">Une question ? Me contacter</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-label mono"><b>01</b>Coulisses</p>
+      <div>
+        <h2>Du plateau de découpe à l'objet fini</h2>
+        <p>Orientation retenue pour limiter les surplombs, puis gros plan sur la tête et la crinière filigrane une fois l'impression terminée.</p>
+      </div>
+    </div>
+
+    <div class="media-grid">
+      <figure class="media">
+        <img src="img/cheval/cheval-plateau.jpg" alt="Vue du plateau de découpe montrant l'orientation du cheval avant impression" width="512" height="512" loading="lazy">
+        <figcaption><p class="name">Orientation sur le plateau</p><p class="meta mono">Préparation avant impression · Bambu Studio</p></figcaption>
+      </figure>
+      <figure class="media">
+        <img src="img/cheval/cheval-crins-detail.jpg" alt="Gros plan sur la tête du cheval et sa crinière en filigrane" width="1020" height="650" loading="lazy">
+        <figcaption><p class="name">Tête et crinière</p><p class="meta mono">Détail du filigrane</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap mono">
+    <span>francknos3d · Impression 3D · Morbihan</span>
+    <span>Bambu Lab P2S</span>
+  </div>
+</footer>
+
+</body>
+</html>
