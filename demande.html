@@ -70,6 +70,15 @@
   .sw:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
   .sw:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
   .sw small { color: var(--ink-faint); font-size: 12px; }
+  .files { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .files:empty { display: none; }
+  .files li { display: flex; align-items: center; gap: 12px; padding: 9px 12px; background: #fff; border: 1px solid var(--line); border-radius: 6px; font-size: 14.5px; }
+  .files .fn { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .files .fs { color: var(--ink-faint); font-size: 12.5px; white-space: nowrap; }
+  .files button { border: 0; background: none; font: inherit; font-size: 20px; line-height: 1; color: var(--ink-faint); cursor: pointer; padding: 2px 6px; border-radius: 4px; }
+  .files button:hover { color: #b3261e; }
+  .btn-line { border-color: var(--line); color: var(--ink); background: transparent; height: 42px; }
+  .btn-line:hover { border-color: var(--ink); }
   .hp { position: absolute; left: -9999px; }
   [hidden] { display: none !important; }
   footer { background: var(--night); color: rgba(236,233,224,.5); }
@@ -95,7 +104,7 @@
   <h1 style="margin-top:20px">Demande de devis ou de commande</h1>
   <p class="lede">Décrivez votre besoin, ajoutez des photos ou des croquis si vous en avez. Je réponds généralement sous 48 h.</p>
 
-  <form id="f" method="POST" action="https://formsubmit.co/francknos+3d@gmail.com" enctype="multipart/form-data">
+  <form id="f" method="POST" action="https://formsubmit.co/b58f0f1d7d45071adadb124542849c3b" enctype="multipart/form-data">
     <input type="hidden" name="_subject" id="subject" value="Demande depuis le site francknos3d">
     <input type="hidden" name="_template" value="table">
     <input type="hidden" name="_captcha" value="false">
@@ -154,11 +163,11 @@
     <fieldset>
       <legend><b>02</b>Pièces jointes <small style="font-family:var(--sans);color:var(--ink-faint)">· facultatif</small></legend>
       <div class="field">
-        <label for="file1">Photos, croquis, plans, pièce à copier…</label>
-        <input type="file" id="file1" name="Pièce jointe 1" class="att" accept="image/*,.pdf,.stl,.3mf,.step,.stp,.dwg,.dxf,.zip">
-        <input type="file" id="file2" name="Pièce jointe 2" class="att" accept="image/*,.pdf,.stl,.3mf,.step,.stp,.dwg,.dxf,.zip">
-        <input type="file" id="file3" name="Pièce jointe 3" class="att" accept="image/*,.pdf,.stl,.3mf,.step,.stp,.dwg,.dxf,.zip">
-        <p class="hint" id="sizehint">Jusqu'à 3 fichiers, 10 Mo au total (photos, PDF, STL, 3MF, STEP, ZIP). Au-delà, indiquez un lien de téléchargement dans le message.</p>
+        <span class="lab">Photos, croquis, plans, pièce à copier…</span>
+        <ul class="files" id="files" aria-live="polite"></ul>
+        <div id="file-store" hidden></div>
+        <div><button type="button" class="btn btn-line" id="add-file">+ Ajouter un fichier</button></div>
+        <p class="hint" id="sizehint">Jusqu'à 5 fichiers, 10 Mo au total (photos, PDF, STL, 3MF, STEP, ZIP). Au-delà, indiquez un lien de téléchargement dans le message.</p>
       </div>
     </fieldset>
 
@@ -259,13 +268,33 @@
     var oa=document.createElement('option');oa.value='Autre matériau';oa.textContent='Autre matériau';mat.appendChild(oa);
     draw();
   }).catch(function(){ autreC.checked=true; autreC.disabled=true; sync(); document.getElementById('c-hint').textContent=''; });
-  var hint=document.getElementById('sizehint'), MAX=10*1024*1024;
-  function total(){ var t=0; document.querySelectorAll('.att').forEach(function(i){ if(i.files[0]) t+=i.files[0].size; }); return t; }
-  function chk(){ var t=total(); if(t>MAX){ hint.className='hint err'; hint.textContent='Fichiers trop lourds ('+(t/1048576).toFixed(1)+' Mo, maximum 10 Mo). Retirez-en ou envoyez un lien dans le message.'; } else { hint.className='hint'; if(t) hint.textContent=(t/1048576).toFixed(1)+' Mo sur 10 Mo.'; } return t<=MAX; }
-  document.querySelectorAll('.att').forEach(function(i){i.addEventListener('change',chk)});
+  var hint=document.getElementById('sizehint'), MAX=10*1024*1024, MAXN=5, store=document.getElementById('file-store'),
+      list=document.getElementById('files'), addBtn=document.getElementById('add-file'), seq=0;
+  function atts(){ return store.querySelectorAll('input[type=file]'); }
+  function total(){ var t=0; atts().forEach(function(i){ if(i.files[0]) t+=i.files[0].size; }); return t; }
+  function fmt(n){ return n>=1048576 ? (n/1048576).toFixed(1)+' Mo' : Math.max(1,Math.round(n/1024))+' Ko'; }
+  function chk(){
+    var t=total(); addBtn.disabled = atts().length>=MAXN;
+    if(t>MAX){ hint.className='hint err'; hint.textContent='Fichiers trop lourds ('+fmt(t)+', maximum 10 Mo). Retirez-en ou envoyez un lien dans le message.'; }
+    else { hint.className='hint'; hint.textContent = t ? fmt(t)+' sur 10 Mo.' : "Jusqu'à 5 fichiers, 10 Mo au total (photos, PDF, STL, 3MF, STEP, ZIP). Au-delà, indiquez un lien de téléchargement dans le message."; }
+    return t<=MAX;
+  }
+  addBtn.addEventListener('click',function(){
+    var inp=document.createElement('input'); inp.type='file'; inp.className='att'; inp.name='Pièce jointe '+(++seq);
+    inp.accept='image/*,.pdf,.stl,.3mf,.step,.stp,.dwg,.dxf,.zip';
+    inp.addEventListener('change',function(){
+      if(!inp.files.length){ inp.remove(); return; }
+      store.appendChild(inp);
+      var li=document.createElement('li'), f=inp.files[0];
+      li.innerHTML='<span class="fn"></span><span class="fs"></span><button type="button" aria-label="Retirer ce fichier">×</button>';
+      li.querySelector('.fn').textContent=f.name; li.querySelector('.fs').textContent=fmt(f.size);
+      li.querySelector('button').addEventListener('click',function(){ inp.remove(); li.remove(); chk(); });
+      list.appendChild(li); chk();
+    });
+    inp.click();
+  });
   document.getElementById('f').addEventListener('submit',function(e){
     if(!chk()){ e.preventDefault(); return; }
-    document.querySelectorAll('.att').forEach(function(i){ if(!i.files.length) i.disabled=true; });
     document.getElementById('send').disabled=true; document.getElementById('send').textContent='Envoi en cours…';
   });
   var s=document.getElementById('modele'); window.addEventListener('pageshow',function(){document.getElementById('send').disabled=false;document.getElementById('send').textContent='Envoyer ma demande';});
