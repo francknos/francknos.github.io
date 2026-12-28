@@ -63,6 +63,13 @@
   .btn-primary { background: var(--accent); color: #fff; }
   .btn-primary:hover { background: var(--accent-dark); }
   .submit-row { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sw { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 5px; border: 1px solid var(--line); border-radius: 999px; background: #fff; cursor: pointer; font-size: 14px; font-weight: 400; }
+  .sw input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .sw .dot { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); background-size: cover; background-position: center; }
+  .sw:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .sw:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sw small { color: var(--ink-faint); font-size: 12px; }
   .hp { position: absolute; left: -9999px; }
   [hidden] { display: none !important; }
   footer { background: var(--night); color: rgba(236,233,224,.5); }
@@ -122,7 +129,17 @@
       </div>
       <div class="row">
         <div class="field" id="f-qte"><label for="qte">Quantité</label><input type="number" id="qte" name="Quantité" min="1" max="99" value="1"></div>
-        <div class="field" id="f-couleur"><label for="couleur">Couleur / matériau <small>(facultatif)</small></label><input type="text" id="couleur" name="Couleur ou matériau" placeholder="ex. noir et or, PETG gris…"></div>
+        <div class="field" id="f-matiere"><label for="matiere">Matériau</label>
+          <select id="matiere" name="Matériau"><option value="">Pas de préférence</option></select>
+        </div>
+      </div>
+      <div class="field" id="f-couleur">
+        <span class="lab">Couleur <small>(parmi mes filaments en stock)</small></span>
+        <div class="swatches" id="swatches" aria-live="polite"></div>
+        <label class="consent" style="margin-top:4px"><input type="checkbox" id="autre-c"> <span>Autre couleur (hors stock)</span></label>
+        <input type="text" id="autre-txt" placeholder="Précisez la couleur ou la référence souhaitée" hidden>
+        <input type="hidden" name="Couleurs souhaitées" id="couleurs-val">
+        <p class="hint" id="c-hint">Plusieurs couleurs possibles pour une pièce multicolore.</p>
       </div>
       <div class="field">
         <label for="message" id="msg-label">Votre message</label>
@@ -194,7 +211,8 @@
     document.getElementById('f-formule').hidden=!sm;
     document.getElementById('f-dims').hidden=!sm;
     document.getElementById('f-qte').hidden=!pre;
-    document.getElementById('f-couleur').hidden=!pre;
+    document.getElementById('f-matiere').hidden=!(pre||sm);
+    document.getElementById('f-couleur').hidden=!(pre||sm);
     document.getElementById('msg-label').textContent = sm ? 'Décrivez la pièce voulue' : 'Votre message';
     document.getElementById('subject').value='Demande site : '+(sel.options[sel.selectedIndex].text||'contact');
   }
@@ -202,6 +220,45 @@
   var post=document.querySelectorAll('input[name="Réception"]');
   function ad(){ document.getElementById('f-adresse').hidden = !document.querySelector('input[name="Réception"][value="Envoi postal"]').checked; }
   post.forEach(function(r){r.addEventListener('change',ad)}); ad();
+
+  /* Bibliothèque de filaments : lue depuis setup.html (toujours à jour avec le stock) */
+  var stock=[], mat=document.getElementById('matiere'), sw=document.getElementById('swatches'),
+      autreC=document.getElementById('autre-c'), autreT=document.getElementById('autre-txt'), val=document.getElementById('couleurs-val');
+  function esc(t){return t.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function sync(){
+    var v=[]; sw.querySelectorAll('input:checked').forEach(function(i){v.push(i.dataset.label)});
+    autreT.hidden=!autreC.checked;
+    if(autreC.checked && autreT.value.trim()) v.push('Autre : '+autreT.value.trim());
+    else if(autreC.checked) v.push('Autre couleur (à préciser)');
+    val.value=v.join(' ; ');
+  }
+  function draw(){
+    var t=mat.value, checked={};
+    sw.querySelectorAll('input:checked').forEach(function(i){checked[i.dataset.label]=1});
+    sw.innerHTML='';
+    stock.filter(function(c){return !t||c.type===t}).forEach(function(c){
+      var l=document.createElement('label'); l.className='sw';
+      var lab=c.type+' '+c.name;
+      l.innerHTML='<input type="checkbox" data-label="'+esc(lab)+'"><span class="dot" style="background-image:url('+c.img+')"></span>'+esc(c.name)+(t?'':' <small>'+esc(c.type)+'</small>');
+      if(checked[lab]) l.firstChild.checked=true;
+      l.firstChild.addEventListener('change',sync); sw.appendChild(l);
+    });
+    sync();
+  }
+  autreC.addEventListener('change',sync); autreT.addEventListener('input',sync); mat.addEventListener('change',draw);
+  fetch('setup.html').then(function(r){return r.text()}).then(function(h){
+    var doc=new DOMParser().parseFromString(h,'text/html'), types=[];
+    doc.querySelectorAll('.color-btn').forEach(function(b){
+      var rest=b.getAttribute('data-rest')||''; if(/^0 g/.test(rest)) return;
+      var st=b.querySelector('.swatch'), m=st&&/url\(([^)]+)\)/.exec(st.getAttribute('style')||'');
+      var c={type:b.getAttribute('data-type'),name:b.getAttribute('data-name'),img:m?m[1]:''};
+      if(stock.some(function(x){return x.type===c.type&&x.name===c.name})) return;
+      stock.push(c); if(types.indexOf(c.type)<0) types.push(c.type);
+    });
+    types.forEach(function(t){var o=document.createElement('option');o.value=t;o.textContent=t;mat.appendChild(o)});
+    var oa=document.createElement('option');oa.value='Autre matériau';oa.textContent='Autre matériau';mat.appendChild(oa);
+    draw();
+  }).catch(function(){ autreC.checked=true; autreC.disabled=true; sync(); document.getElementById('c-hint').textContent=''; });
   var hint=document.getElementById('sizehint'), MAX=10*1024*1024;
   function total(){ var t=0; document.querySelectorAll('.att').forEach(function(i){ if(i.files[0]) t+=i.files[0].size; }); return t; }
   function chk(){ var t=total(); if(t>MAX){ hint.className='hint err'; hint.textContent='Fichiers trop lourds ('+(t/1048576).toFixed(1)+' Mo, maximum 10 Mo). Retirez-en ou envoyez un lien dans le message.'; } else { hint.className='hint'; if(t) hint.textContent=(t/1048576).toFixed(1)+' Mo sur 10 Mo.'; } return t<=MAX; }
