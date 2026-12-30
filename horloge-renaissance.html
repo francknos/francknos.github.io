@@ -30,6 +30,9 @@
   nav.wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
   .brand { font-weight: 600; font-size: 17px; text-decoration: none; letter-spacing: -.01em; }
   .brand span { color: var(--accent); }
+  .menu-btn { display: none; align-items: center; gap: 10px; border: 0; background: none; font: inherit; font-size: 14.5px; color: var(--ink); cursor: pointer; padding: 8px 0 8px 12px; }
+  .menu-btn i { display: block; width: 20px; height: 12px; border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; position: relative; }
+  .menu-btn i::after { content: ""; position: absolute; left: 0; right: 0; top: 3px; border-top: 2px solid currentColor; }
   .navlinks { display: flex; gap: 28px; font-size: 14.5px; }
   .navlinks a { white-space: nowrap; text-decoration: none; color: var(--ink-soft); padding: 6px 0; border-bottom: 1.5px solid transparent; transition: color .15s, border-color .15s; }
   .navlinks a:hover { color: var(--ink); border-color: var(--accent); }
@@ -94,9 +97,11 @@
   }
   @media (max-width: 560px) {
     .wrap { padding: 0 20px; }
-    nav.wrap { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 4px; row-gap: 0; }
-    .navlinks { width: 100%; justify-content: space-between; gap: 8px; font-size: 14px; }
-    .navlinks a { padding: 8px 0; }
+    .menu-btn { display: inline-flex; }
+    .navlinks { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--paper); border-bottom: 1px solid var(--line); padding: 6px 20px 12px; font-size: 16px; }
+    header.top.open .navlinks { display: flex; }
+    .navlinks a { padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .navlinks a:last-child { border-bottom: 0; }
     .specs div { grid-template-columns: 110px 1fr; }
     footer .wrap { flex-direction: column; gap: 4px; }
   }
@@ -107,6 +112,7 @@
 <header class="top">
   <nav class="wrap">
     <a href="index.html" class="brand">francknos<span>3d</span></a>
+    <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false"><span>Menu</span><i></i></button>
     <div class="navlinks">
       <a href="index.html#galerie">Galerie</a>
       <a href="index.html#sur-mesure">Sur mesure</a>
@@ -196,5 +202,6 @@
   </div>
 </footer>
 
+<script>document.querySelectorAll('.menu-btn').forEach(function(b){b.addEventListener('click',function(){var h=b.closest('header');var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o)});});document.querySelectorAll('.navlinks a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('header.top').classList.remove('open')})});</script>
 </body>
 </html>
