@@ -96,8 +96,9 @@
   }
   @media (max-width: 560px) {
     .wrap { padding: 0 20px; }
-    .navlinks { gap: 16px; font-size: 13.5px; }
-    .navlinks a.hide-sm { display: none; }
+    nav.wrap { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 4px; row-gap: 0; }
+    .navlinks { width: 100%; justify-content: space-between; gap: 8px; font-size: 14px; }
+    .navlinks a { padding: 8px 0; }
     .specs div { grid-template-columns: 110px 1fr; }
     footer .wrap { flex-direction: column; gap: 4px; }
   }
@@ -111,7 +112,7 @@
     <div class="navlinks">
       <a href="index.html#galerie">Galerie</a>
       <a href="index.html#sur-mesure">Sur mesure</a>
-      <a href="setup.html" class="hide-sm">Mon setup</a>
+      <a href="setup.html">Mon setup</a>
       <a href="index.html#contact" class="cta">Contact</a>
     </div>
   </nav>

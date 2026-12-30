@@ -84,7 +84,7 @@
   footer { background: var(--night); color: rgba(236,233,224,.5); }
   footer .wrap { display: flex; justify-content: space-between; padding-top: 22px; padding-bottom: 28px; }
   a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  @media (max-width: 560px) { .wrap { padding: 0 20px; } .row { grid-template-columns: 1fr; } .navlinks { gap: 16px; font-size: 13.5px; } .navlinks a.hide-sm { display: none; } footer .wrap { flex-direction: column; gap: 4px; } }
+  @media (max-width: 560px) { .wrap { padding: 0 20px; } .row { grid-template-columns: 1fr; } nav.wrap { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 4px; } .navlinks { width: 100%; justify-content: space-between; gap: 8px; font-size: 14px; } .navlinks a { padding: 8px 0; } footer .wrap { flex-direction: column; gap: 4px; } }
 </style>
 </head>
 <body>
@@ -94,7 +94,7 @@
     <div class="navlinks">
       <a href="index.html#galerie">Galerie</a>
       <a href="index.html#sur-mesure">Sur mesure</a>
-      <a href="setup.html" class="hide-sm">Mon setup</a>
+      <a href="setup.html">Mon setup</a>
       <a href="index.html#contact" class="cta">Contact</a>
     </div>
   </nav>
